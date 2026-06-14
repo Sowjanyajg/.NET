@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FoodOrdering.API/FoodOrdering.API.csproj" />
+  <Project Path="FoodOrdering.Tests/FoodOrdering.Tests.csproj" />
+  <Project Path="FoodOrdering.UI/FoodOrdering.UI.csproj" />
+</Solution>
