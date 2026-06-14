@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BankLoanManagement.API/BankLoanManagement.API.csproj" />
+  <Project Path="BankLoanManagement.Tests/BankLoanManagement.Tests.csproj" />
+  <Project Path="BankLoanManagement.UI/BankLoanManagement.UI.csproj" />
+</Solution>
