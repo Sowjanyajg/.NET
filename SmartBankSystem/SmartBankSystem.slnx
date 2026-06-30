@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SmartBank.API/SmartBank.API.csproj" />
+  <Project Path="SmartBank.UI/SmartBank.UI.csproj" />
+</Solution>
