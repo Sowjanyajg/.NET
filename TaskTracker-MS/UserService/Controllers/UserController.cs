@@ -1,10 +1,12 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using UserService.Models;
 using UserService.Events;
 using UserService.Messaging;
+using UserService.Models;
 
 namespace UserService.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class UsersController : ControllerBase
@@ -29,7 +31,10 @@ public class UsersController : ControllerBase
     public IActionResult GetById(int id)
     {
         var user = Users.FirstOrDefault(u => u.Id == id);
-        if (user is null) return NotFound();
+
+        if (user is null)
+            return NotFound();
+
         return Ok(user);
     }
 
@@ -53,7 +58,9 @@ public class UsersController : ControllerBase
     public IActionResult Update(int id, User updated)
     {
         var user = Users.FirstOrDefault(u => u.Id == id);
-        if (user is null) return NotFound();
+
+        if (user is null)
+            return NotFound();
 
         Users.Remove(user);
         Users.Add(updated);
@@ -65,9 +72,12 @@ public class UsersController : ControllerBase
     public IActionResult Delete(int id)
     {
         var user = Users.FirstOrDefault(u => u.Id == id);
-        if (user is null) return NotFound();
+
+        if (user is null)
+            return NotFound();
 
         Users.Remove(user);
+
         return NoContent();
     }
 }
