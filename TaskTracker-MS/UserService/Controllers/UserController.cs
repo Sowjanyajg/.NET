@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using UserService.Models;
+using UserService.Events;
+using UserService.Messaging;
 
 namespace UserService.Controllers;
 
@@ -7,6 +9,13 @@ namespace UserService.Controllers;
 [Route("api/[controller]")]
 public class UsersController : ControllerBase
 {
+    private readonly RabbitMqPublisher _publisher;
+
+    public UsersController(RabbitMqPublisher publisher)
+    {
+        _publisher = publisher;
+    }
+
     private static readonly List<User> Users = new()
     {
         new User(1, "Alice", "alice@example.com"),
@@ -28,6 +37,15 @@ public class UsersController : ControllerBase
     public IActionResult Add(User user)
     {
         Users.Add(user);
+
+        var userCreatedEvent = new UserCreatedEvent(
+            Guid.NewGuid(),
+            user.Name,
+            user.Email,
+            DateTime.UtcNow);
+
+        _publisher.PublishUserCreated(userCreatedEvent);
+
         return Ok(user);
     }
 
@@ -36,8 +54,10 @@ public class UsersController : ControllerBase
     {
         var user = Users.FirstOrDefault(u => u.Id == id);
         if (user is null) return NotFound();
+
         Users.Remove(user);
         Users.Add(updated);
+
         return Ok(updated);
     }
 
@@ -46,6 +66,7 @@ public class UsersController : ControllerBase
     {
         var user = Users.FirstOrDefault(u => u.Id == id);
         if (user is null) return NotFound();
+
         Users.Remove(user);
         return NoContent();
     }

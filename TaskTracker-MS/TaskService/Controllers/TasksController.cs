@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using TaskService.Data;
 using TaskService.Models;
 
 namespace TaskService.Controllers;
@@ -7,46 +8,51 @@ namespace TaskService.Controllers;
 [Route("api/[controller]")]
 public class TasksController : ControllerBase
 {
-    private static readonly List<TaskItem> Tasks = new()
-    {
-        new TaskItem(1, "Learn .NET 9", false),
-        new TaskItem(2, "Build Microservices", false)
-    };
-
     [HttpGet]
-    public IActionResult Get() => Ok(Tasks);
+    public IActionResult Get() => Ok(TaskStore.Tasks);
 
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {
-        var task = Tasks.FirstOrDefault(t => t.Id == id);
-        if (task is null) return NotFound();
+        var task = TaskStore.Tasks.FirstOrDefault(t => t.Id == id);
+
+        if (task is null)
+            return NotFound();
+
         return Ok(task);
     }
 
     [HttpPost]
     public IActionResult Add(TaskItem task)
     {
-        Tasks.Add(task);
+        TaskStore.Tasks.Add(task);
         return Ok(task);
     }
 
     [HttpPut("{id}")]
     public IActionResult Update(int id, TaskItem updated)
     {
-        var task = Tasks.FirstOrDefault(t => t.Id == id);
-        if (task is null) return NotFound();
-        Tasks.Remove(task);
-        Tasks.Add(updated);
+        var task = TaskStore.Tasks.FirstOrDefault(t => t.Id == id);
+
+        if (task is null)
+            return NotFound();
+
+        TaskStore.Tasks.Remove(task);
+        TaskStore.Tasks.Add(updated);
+
         return Ok(updated);
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
-        var task = Tasks.FirstOrDefault(t => t.Id == id);
-        if (task is null) return NotFound();
-        Tasks.Remove(task);
+        var task = TaskStore.Tasks.FirstOrDefault(t => t.Id == id);
+
+        if (task is null)
+            return NotFound();
+
+        TaskStore.Tasks.Remove(task);
+
         return NoContent();
     }
 }
